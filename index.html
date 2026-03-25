@@ -5,456 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AeroVista — Book Your Journey</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #0B1F3A;
-    --deep: #071429;
-    --sky: #1E6FBF;
-    --cloud: #E8F3FF;
-    --gold: #C9973A;
-    --gold-light: #F0C870;
-    --white: #FFFFFF;
-    --mist: #A8C4E0;
-    --smoke: #6B8CAE;
-    --glass: rgba(255,255,255,0.06);
-    --glass-border: rgba(255,255,255,0.12);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--deep);
-    color: var(--white);
-    overflow-x: hidden;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 22px 60px;
-    background: rgba(7,20,41,0.7);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--glass-border);
-  }
-  .logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem; font-weight: 700;
-    letter-spacing: -0.5px;
-    background: linear-gradient(135deg, var(--white), var(--gold-light));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .logo span { font-style: italic; color: var(--gold); -webkit-text-fill-color: var(--gold); }
-  .nav-links { display: flex; gap: 36px; list-style: none; }
-  .nav-links a {
-    text-decoration: none; color: var(--mist);
-    font-size: 0.875rem; font-weight: 400; letter-spacing: 0.5px;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--white); }
-  .nav-cta {
-    padding: 10px 24px; border-radius: 50px;
-    background: var(--gold); color: var(--navy);
-    font-size: 0.85rem; font-weight: 500;
-    text-decoration: none; letter-spacing: 0.3px;
-    transition: background 0.2s, transform 0.15s;
-  }
-  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    position: relative;
-    display: flex; flex-direction: column;
-    justify-content: center;
-    padding: 140px 60px 80px;
-    overflow: hidden;
-  }
-
-  .hero-bg {
-    position: absolute; inset: 0; z-index: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(30,111,191,0.28) 0%, transparent 65%),
-      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(201,151,58,0.12) 0%, transparent 60%),
-      linear-gradient(160deg, #071429 0%, #0B1F3A 55%, #0a1830 100%);
-  }
-
-  /* Animated horizon glow */
-  .horizon {
-    position: absolute; bottom: 0; left: 0; right: 0; height: 2px; z-index: 0;
-    background: linear-gradient(90deg, transparent, var(--sky), var(--gold), var(--sky), transparent);
-    animation: horizonPulse 4s ease-in-out infinite;
-    opacity: 0.5;
-  }
-  @keyframes horizonPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.7; } }
-
-  /* Floating clouds */
-  .cloud-layer {
-    position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-  }
-  .cloud-shape {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.025);
-    filter: blur(40px);
-    animation: driftCloud linear infinite;
-  }
-  .c1 { width: 400px; height: 120px; top: 20%; left: -10%; animation-duration: 28s; }
-  .c2 { width: 300px; height: 90px;  top: 55%; left: 60%; animation-duration: 36s; animation-delay: -12s; }
-  .c3 { width: 500px; height: 140px; top: 70%; left: 30%; animation-duration: 44s; animation-delay: -6s; opacity: 0.5; }
-  @keyframes driftCloud { from { transform: translateX(0); } to { transform: translateX(120vw); } }
-
-  /* Dot grid */
-  .dots {
-    position: absolute; inset: 0; z-index: 0;
-    background-image: radial-gradient(rgba(168,196,224,0.08) 1px, transparent 1px);
-    background-size: 36px 36px;
-  }
-
-  /* Plane silhouette */
-  .plane-silhouette {
-    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
-    z-index: 1; opacity: 0.07;
-    animation: planeFloat 6s ease-in-out infinite;
-  }
-  @keyframes planeFloat {
-    0%,100% { transform: translateY(-50%) rotate(-2deg); }
-    50% { transform: translateY(calc(-50% - 18px)) rotate(1deg); }
-  }
-  .plane-silhouette svg { width: 600px; height: auto; }
-
-  .hero-content { position: relative; z-index: 2; max-width: 640px; }
-
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 0.75rem; font-weight: 500; letter-spacing: 2.5px;
-    text-transform: uppercase; color: var(--gold);
-    margin-bottom: 24px;
-  }
-  .eyebrow::before {
-    content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
-  }
-
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.8rem, 5.5vw, 5rem);
-    line-height: 1.08; font-weight: 700;
-    letter-spacing: -1px;
-    margin-bottom: 24px;
-  }
-  h1 em {
-    font-style: italic;
-    background: linear-gradient(120deg, var(--sky), var(--mist));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-
-  .hero-sub {
-    font-size: 1.05rem; color: var(--smoke); line-height: 1.65;
-    max-width: 460px; margin-bottom: 44px; font-weight: 300;
-  }
-
-  .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-  .btn-primary {
-    padding: 15px 36px; border-radius: 50px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    color: var(--navy); font-size: 0.9rem; font-weight: 500;
-    text-decoration: none; letter-spacing: 0.3px;
-    transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 8px 32px rgba(201,151,58,0.3);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,151,58,0.45); }
-  .btn-ghost {
-    padding: 15px 30px; border-radius: 50px;
-    border: 1px solid var(--glass-border);
-    color: var(--mist); font-size: 0.9rem;
-    text-decoration: none; letter-spacing: 0.3px;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-ghost:hover { border-color: var(--mist); color: var(--white); }
-
-  .hero-stats {
-    position: absolute; bottom: 60px; right: 60px;
-    display: flex; gap: 48px; z-index: 2;
-  }
-  .stat { text-align: right; }
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem; font-weight: 700;
-    background: linear-gradient(135deg, var(--white), var(--gold-light));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .stat-label { font-size: 0.75rem; color: var(--smoke); letter-spacing: 0.5px; margin-top: 2px; }
-
-  /* ── BOOKING WIDGET ── */
-  .booking-section {
-    padding: 0 60px;
-    margin-top: -30px;
-    position: relative; z-index: 10;
-  }
-
-  .booking-card {
-    background: rgba(11,31,58,0.85);
-    backdrop-filter: blur(24px);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    padding: 36px 40px;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .trip-tabs {
-    display: flex; gap: 4px; margin-bottom: 28px;
-    background: rgba(255,255,255,0.04);
-    padding: 4px; border-radius: 10px; width: fit-content;
-  }
-  .tab {
-    padding: 8px 22px; border-radius: 8px; border: none;
-    background: transparent; color: var(--smoke);
-    font-size: 0.85rem; font-family: 'DM Sans', sans-serif;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .tab.active {
-    background: var(--sky); color: var(--white); font-weight: 500;
-  }
-  .tab:hover:not(.active) { color: var(--white); }
-
-  .form-row {
-    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto;
-    gap: 14px; align-items: end;
-  }
-
-  .form-field { display: flex; flex-direction: column; gap: 8px; }
-  .form-label {
-    font-size: 0.7rem; font-weight: 500;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    color: var(--smoke);
-  }
-  .form-input {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid var(--glass-border);
-    border-radius: 10px; padding: 14px 16px;
-    color: var(--white); font-size: 0.95rem;
-    font-family: 'DM Sans', sans-serif;
-    outline: none; transition: border-color 0.2s, background 0.2s;
-    width: 100%;
-  }
-  .form-input:focus {
-    border-color: var(--sky);
-    background: rgba(30,111,191,0.08);
-  }
-  .form-input::placeholder { color: var(--smoke); }
-  select.form-input { cursor: pointer; }
-
-  .search-btn {
-    padding: 14px 32px; border-radius: 10px; border: none;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    color: var(--navy); font-size: 0.95rem; font-weight: 600;
-    font-family: 'DM Sans', sans-serif;
-    cursor: pointer; white-space: nowrap;
-    transition: transform 0.15s, box-shadow 0.15s;
-    box-shadow: 0 4px 20px rgba(201,151,58,0.35);
-  }
-  .search-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(201,151,58,0.5); }
-
-  /* ── DESTINATIONS ── */
-  .section { padding: 100px 60px; }
-  .section-label {
-    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 14px; font-weight: 500;
-  }
-  .section-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 3.5vw, 2.8rem);
-    font-weight: 700; line-height: 1.2; margin-bottom: 48px;
-  }
-  .section-heading em { font-style: italic; color: var(--mist); }
-
-  .dest-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    grid-template-rows: 260px 260px;
-    gap: 16px;
-  }
-
-  .dest-card {
-    position: relative; overflow: hidden; border-radius: 16px;
-    cursor: pointer;
-  }
-  .dest-card.tall { grid-row: span 2; }
-
-  .dest-img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.5s ease;
-    filter: brightness(0.65) saturate(1.1);
-  }
-  .dest-card:hover .dest-img { transform: scale(1.06); filter: brightness(0.75) saturate(1.2); }
-
-  /* Gradient overlay on cards */
-  .dest-card::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(7,20,41,0.85) 0%, transparent 55%);
-  }
-
-  .dest-info {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    padding: 20px 24px; z-index: 2;
-  }
-  .dest-city {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.35rem; font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .dest-card.tall .dest-city { font-size: 2rem; }
-  .dest-country { font-size: 0.78rem; color: var(--mist); margin-bottom: 10px; }
-  .dest-price {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 14px; border-radius: 50px;
-    background: rgba(201,151,58,0.18);
-    border: 1px solid rgba(201,151,58,0.4);
-    font-size: 0.8rem; color: var(--gold-light);
-  }
-  .dest-price strong { font-size: 1rem; font-weight: 600; }
-
-  /* ── FEATURES ── */
-  .features { padding: 100px 60px; background: linear-gradient(180deg, transparent, rgba(30,111,191,0.04) 50%, transparent); }
-  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-
-  .feat-card {
-    padding: 36px 32px; border-radius: 16px;
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    transition: transform 0.2s, background 0.2s;
-    position: relative; overflow: hidden;
-  }
-  .feat-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--sky), transparent);
-    opacity: 0; transition: opacity 0.3s;
-  }
-  .feat-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.08); }
-  .feat-card:hover::before { opacity: 1; }
-
-  .feat-icon {
-    width: 52px; height: 52px; border-radius: 14px;
-    background: rgba(30,111,191,0.18);
-    border: 1px solid rgba(30,111,191,0.3);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; margin-bottom: 20px;
-  }
-  .feat-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem; font-weight: 700; margin-bottom: 10px;
-  }
-  .feat-body { font-size: 0.875rem; color: var(--smoke); line-height: 1.65; font-weight: 300; }
-
-  /* ── OFFERS BANNER ── */
-  .offers {
-    margin: 0 60px 100px;
-    border-radius: 24px;
-    background: linear-gradient(135deg, var(--sky) 0%, #0d4a8f 50%, var(--navy) 100%);
-    padding: 60px 70px;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 40px;
-    position: relative; overflow: hidden;
-  }
-  .offers::before {
-    content: ''; position: absolute;
-    width: 500px; height: 500px; border-radius: 50%;
-    background: rgba(255,255,255,0.04);
-    top: -200px; right: -100px;
-  }
-  .offers-text { position: relative; z-index: 1; }
-  .offers-tag {
-    display: inline-block; padding: 5px 14px; border-radius: 50px;
-    background: rgba(201,151,58,0.2); border: 1px solid var(--gold);
-    font-size: 0.72rem; font-weight: 500; letter-spacing: 1.5px;
-    text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px;
-  }
-  .offers h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 12px;
-  }
-  .offers p { font-size: 0.95rem; color: rgba(255,255,255,0.7); max-width: 400px; font-weight: 300; }
-  .offers-cta {
-    padding: 15px 36px; border-radius: 50px;
-    background: var(--white); color: var(--navy);
-    font-size: 0.9rem; font-weight: 600;
-    text-decoration: none; white-space: nowrap;
-    transition: transform 0.15s, box-shadow 0.15s;
-    position: relative; z-index: 1;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-  }
-  .offers-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 60px 60px 40px;
-    border-top: 1px solid var(--glass-border);
-    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 48px;
-  }
-  .footer-brand .logo { font-size: 1.4rem; }
-  .footer-desc { font-size: 0.85rem; color: var(--smoke); margin-top: 14px; line-height: 1.6; font-weight: 300; }
-
-  .footer-col h4 {
-    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--mist); margin-bottom: 18px; font-weight: 500;
-  }
-  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .footer-col a { font-size: 0.85rem; color: var(--smoke); text-decoration: none; transition: color 0.2s; }
-  .footer-col a:hover { color: var(--white); }
-
-  .footer-bottom {
-    padding: 24px 60px;
-    border-top: 1px solid var(--glass-border);
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.78rem; color: var(--smoke);
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .hero-content > * {
-    animation: fadeUp 0.7s ease both;
-  }
-  .eyebrow { animation-delay: 0.1s; }
-  h1       { animation-delay: 0.25s; }
-  .hero-sub { animation-delay: 0.4s; }
-  .hero-actions { animation-delay: 0.55s; }
-  .hero-stats { animation: fadeUp 0.8s 0.7s ease both; }
-  .booking-card { animation: fadeUp 0.8s 0.3s ease both; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 1024px) {
-    nav, .hero, .booking-section, .section, .features, .offers, footer { padding-left: 32px; padding-right: 32px; }
-    .form-row { grid-template-columns: 1fr 1fr; }
-    .search-btn { grid-column: span 2; }
-    .dest-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .dest-card.tall { grid-row: auto; }
-    footer { grid-template-columns: 1fr 1fr; }
-  }
-
-  @media (max-width: 680px) {
-    .nav-links, .hero-stats { display: none; }
-    .form-row { grid-template-columns: 1fr; }
-    .search-btn { grid-column: auto; }
-    .dest-grid { grid-template-columns: 1fr; }
-    .features-grid { grid-template-columns: 1fr; }
-    .offers { flex-direction: column; text-align: center; }
-    footer { grid-template-columns: 1fr; }
-    .footer-bottom { flex-direction: column; gap: 8px; }
-  }
-</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <!-- NAV -->
 <nav>
   <div class="logo">Aero<span>Vista</span></div>
@@ -465,7 +19,12 @@
     <li><a href="#">Status</a></li>
     <li><a href="#">Rewards</a></li>
   </ul>
-  <a href="#" class="nav-cta">Sign In</a>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light mode">
+      <i class="fas fa-sun theme-icon"></i>
+    </button>
+    <a href="#" class="nav-cta">Sign In</a>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -644,37 +203,37 @@
     <div class="features-grid">
 
       <div class="feat-card">
-        <div class="feat-icon">✈️</div>
+        <div class="feat-icon"><i class="fas fa-plane"></i></div>
         <div class="feat-title">Modern Fleet</div>
         <p class="feat-body">A330neos and 787 Dreamliners — fuel-efficient, whisper-quiet, and designed for maximum comfort across all cabin classes.</p>
       </div>
 
       <div class="feat-card">
-        <div class="feat-icon">🛡️</div>
+        <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
         <div class="feat-title">Flexible Booking</div>
         <p class="feat-body">Change or cancel any flight up to 24 hours before departure with zero penalty. Life happens — your plans shouldn't be rigid.</p>
       </div>
 
       <div class="feat-card">
-        <div class="feat-icon">🌐</div>
+        <div class="feat-icon"><i class="fas fa-globe"></i></div>
         <div class="feat-title">Global Network</div>
         <p class="feat-body">180+ destinations across 6 continents. Seamless connections through our hub airports with award-winning lounge access.</p>
       </div>
 
       <div class="feat-card">
-        <div class="feat-icon">⚡</div>
+        <div class="feat-icon"><i class="fas fa-bolt"></i></div>
         <div class="feat-title">Instant Upgrades</div>
         <p class="feat-body">Bid on premium cabin upgrades right up to boarding. Business class at economy prices — when the stars align.</p>
       </div>
 
       <div class="feat-card">
-        <div class="feat-icon">🎯</div>
+        <div class="feat-icon"><i class="fas fa-bullseye"></i></div>
         <div class="feat-title">Vista Rewards</div>
         <p class="feat-body">Every mile flown, every booking made. Points that never expire and unlock free flights, hotel stays, and exclusive experiences.</p>
       </div>
 
       <div class="feat-card">
-        <div class="feat-icon">📱</div>
+        <div class="feat-icon"><i class="fas fa-mobile-alt"></i></div>
         <div class="feat-title">Seamless App</div>
         <p class="feat-body">Check in from anywhere, track your bags in real-time, and have your boarding pass always one tap away. Travel, simplified.</p>
       </div>
@@ -740,6 +299,22 @@
   function setTab(el) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     el.classList.add('active');
+  }
+
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light-mode');
+    const themeIcon = document.querySelector('.theme-icon');
+    themeIcon.classList.toggle('fa-sun');
+    themeIcon.classList.toggle('fa-moon');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  }
+
+  // Restore saved theme on load
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light-mode');
+    const themeIcon = document.querySelector('.theme-icon');
+    themeIcon.classList.remove('fa-sun');
+    themeIcon.classList.add('fa-moon');
   }
 </script>
 
